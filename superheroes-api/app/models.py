@@ -1,6 +1,5 @@
 from app import db
 from sqlalchemy.orm import validates
-import re
 
 class Hero(db.Model):
     __tablename__ = 'heroes'
@@ -24,7 +23,7 @@ class Hero(db.Model):
             'id': self.id,
             'name': self.name,
             'super_name': self.super_name,
-            'hero_powers': [hp.to_dict() for hp in self.hero_powers]
+            'hero_powers': [{'id': hp.id, 'hero_id': hp.hero_id, 'power_id': hp.power_id, 'strength': hp.strength, 'power': hp.power.to_dict()} for hp in self.hero_powers]
         }
 
 class Power(db.Model):
